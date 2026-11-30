@@ -26,7 +26,9 @@ class App extends BaseConfig
         // - Di Render/hosting (onrender.com atau domain custom): tanpa subfolder → https://domain.com/
         // - Di XAMPP lokal: dengan subfolder → http://localhost/SISTEM_SIKAS-LIA/
         if (isset($_SERVER['HTTP_HOST']) && ! empty($_SERVER['HTTP_HOST'])) {
-            $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+            $isHttps = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+            $protocol = $isHttps ? 'https://' : 'http://';
             $host = $_SERVER['HTTP_HOST'];
 
             // Deteksi apakah berjalan di hosting (bukan localhost/127.0.0.1)
