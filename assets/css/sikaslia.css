@@ -1,0 +1,2767 @@
+/*=============================================================
+   SIKASLIA - STYLESHEET UTAMA
+   Sistem Kasir Berbasis Web untuk UMKM Makanan Ringan
+   Metode RAD - Framework CodeIgniter 4
+=============================================================*/
+
+:root {
+    --primary: #f97316;
+    --primary-dark: #ea580c;
+    --primary-soft: #fff7ed;
+    --secondary: #0f766e;
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --danger: #dc2626;
+    --info: #2563eb;
+
+    --ink: #1f2937;
+    --ink-soft: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f4f5f7;
+    --card: #ffffff;
+
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .04);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, .12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+}
+
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.mt {
+    margin-top: 18px;
+}
+
+.mb {
+    margin-bottom: 16px;
+}
+
+/*=============================================================
+   LAYOUT
+=============================================================*/
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 236px;
+    flex: 0 0 236px;
+    background: #1f2937;
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 16px;
+    border-bottom: 1px solid #374151;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.brand-text strong {
+    display: block;
+    color: #fff;
+    font-size: 16px;
+}
+
+.brand-text small {
+    display: block;
+    color: #9ca3af;
+    font-size: 11px;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px;
+}
+
+.nav-label {
+    display: block;
+    padding: 14px 10px 6px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    margin-bottom: 2px;
+    border-radius: 8px;
+    color: #d1d5db;
+    font-size: 13.5px;
+}
+
+.nav-item:hover {
+    background: #374151;
+    color: #fff;
+}
+
+.nav-item.active {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav-icon {
+    width: 16px;
+    display: inline-block;
+    opacity: .85;
+}
+
+.sidebar-foot {
+    padding: 12px;
+    border-top: 1px solid #374151;
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.user-info strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+}
+
+.user-info small {
+    color: #9ca3af;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+.topbar-title {
+    flex: 1;
+}
+
+.topbar-title h1 {
+    font-size: 18px;
+}
+
+.topbar-title small {
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.btn-toggle {
+    display: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.pos-workspace {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    padding: 14px 20px 24px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    text-align: center;
+}
+
+/*=============================================================
+   HALAMAN MANAJEMEN STOK, PRODUK & KATEGORI — fit-to-screen laptop
+   Gunakan :has() agar hanya berlaku di halaman stok, produk & kategori saja
+=============================================================*/
+
+@media (min-width: 821px) {
+    body:has(#stokGridMain),
+    body:has(#produkCard),
+    body:has(#kategoriGridMain) {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden !important;
+    }
+
+    body:has(#stokGridMain) .app-wrapper,
+    body:has(#produkCard) .app-wrapper,
+    body:has(#kategoriGridMain) .app-wrapper {
+        height: 100vh;
+        max-height: 100vh;
+        min-height: 0;
+        overflow: hidden !important;
+    }
+
+    body:has(#stokGridMain) .sidebar,
+    body:has(#produkCard) .sidebar,
+    body:has(#kategoriGridMain) .sidebar {
+        height: 100vh;
+        max-height: 100vh;
+        flex-shrink: 0;
+    }
+
+    body:has(#stokGridMain) .main-area,
+    body:has(#produkCard) .main-area,
+    body:has(#kategoriGridMain) .main-area {
+        height: 100vh;
+        max-height: 100vh;
+        min-height: 0;
+        overflow: hidden !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Sembunyikan footer agar tidak memakan ruang tinggi laptop */
+    body:has(#stokGridMain) .footer,
+    body:has(#produkCard) .footer,
+    body:has(#kategoriGridMain) .footer {
+        display: none;
+    }
+
+    /* .content meneruskan flex */
+    body:has(#stokGridMain) .content,
+    body:has(#produkCard) .content,
+    body:has(#kategoriGridMain) .content {
+        gap: 0;
+    }
+}
+
+/* --- Halaman Stok & Kategori (2-kolom grid: form kiri + tabel kanan) --- */
+body:has(#stokGridMain) #stokStatCards {
+    flex-shrink: 0;
+    margin-bottom: 16px;
+}
+
+body:has(#stokGridMain) #stokGridMain,
+body:has(#kategoriGridMain) #kategoriGridMain {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch;
+    margin-top: 0;
+}
+
+body:has(#stokGridMain) #stokGridMain > .card:first-child,
+body:has(#kategoriGridMain) #kategoriGridMain > .card:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+body:has(#stokGridMain) #stokGridMain > .card:first-child .card-body,
+body:has(#kategoriGridMain) #kategoriGridMain > .card:first-child .card-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+body:has(#stokGridMain) .stok-card-tabel,
+body:has(#kategoriGridMain) .kategori-card-tabel {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+body:has(#stokGridMain) .stok-card-tabel .stok-card-body,
+body:has(#kategoriGridMain) .kategori-card-tabel .kategori-card-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+body:has(#kategoriGridMain) .kategori-card-tabel .kategori-card-body {
+    padding-bottom: 0;
+}
+
+/* --- Halaman Daftar Produk --- */
+body:has(#produkCard) .produk-card-fit {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+body:has(#produkCard) .produk-card-fit .card-header {
+    flex-shrink: 0;
+}
+
+body:has(#produkCard) .produk-card-fit .produk-card-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+.produk-table-scroll,
+.kategori-table-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.produk-table-scroll::-webkit-scrollbar,
+.kategori-table-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.produk-table-scroll::-webkit-scrollbar-thumb,
+.kategori-table-scroll::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+#produkTable thead th,
+#kategoriTable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #F9FAFB;
+    box-shadow: 0 1px 0 #E5E7EB;
+}
+
+#produkTable tbody tr,
+#kategoriTable tbody tr {
+    border-bottom: 1px solid #E5E7EB;
+}
+
+#produkTable tbody tr:last-child,
+#kategoriTable tbody tr:last-child {
+    border-bottom: none;
+}
+
+/*=============================================================
+   GRID
+=============================================================*/
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+@media (max-width: 1100px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 820px) {
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .span-2 {
+        grid-column: span 1;
+    }
+}
+
+/*=============================================================
+   CARD
+=============================================================*/
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    background: #fafafa;
+}
+
+.card-header h3 {
+    font-size: 15px;
+}
+
+.card-header small {
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.card-header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.card-stat {
+    padding: 16px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 4px 0 2px;
+}
+
+.stat-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.stat-tunai {
+    border-left: 4px solid var(--success);
+}
+
+.stat-qris {
+    border-left: 4px solid var(--info);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-warning {
+    color: var(--warning);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/*=============================================================
+   BUTTON
+=============================================================*/
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #f3f4f6;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: filter .15s ease, background .15s ease;
+}
+
+.btn:hover {
+    filter: brightness(.96);
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 12.5px;
+}
+
+.btn-lg {
+    padding: 12px 18px;
+    font-size: 15px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-outline {
+    background: #fff;
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+.btn-danger {
+    background: #fff;
+    border-color: #fecaca;
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #fef2f2;
+}
+
+/*=============================================================
+   FORM
+=============================================================*/
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fff;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, .15);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+}
+
+.form-group-full {
+    grid-column: span 2;
+}
+
+.form-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 8px 8px 0;
+}
+
+.form-inline .form-control {
+    width: auto;
+    min-width: 150px;
+}
+
+.form-label-inline {
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-form .form-control {
+    width: auto;
+    min-width: 130px;
+}
+
+.foto-review {
+    margin-top: 10px;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+/*=============================================================
+   TABLE
+=============================================================*/
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.table th,
+.table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f9fafb;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--ink-soft);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.table tbody tr:hover {
+    background: #fcfcfd;
+}
+
+.table tfoot th {
+    background: #f9fafb;
+    border-top: 2px solid var(--line);
+    text-align: left;
+}
+
+.table td strong {
+    font-weight: 600;
+}
+
+.code {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f3f4f6;
+    border-radius: 5px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+}
+
+/*=============================================================
+   BADGE
+=============================================================*/
+
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-aman {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-menipis {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-habis {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-info {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/*=============================================================
+   ALERT
+=============================================================*/
+
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+}
+
+.alert-success {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.alert-danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.alert-warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.alert-icon {
+    font-weight: 700;
+}
+
+.alert-close {
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+    opacity: .6;
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+/*=============================================================
+   INFO BOX / LIST
+=============================================================*/
+
+.info-box {
+    background: var(--primary-soft);
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.info-box p {
+    margin: 0;
+}
+
+.list-info {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.list-info li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.list-info li:last-child {
+    border-bottom: 0;
+}
+
+.list-info span {
+    color: var(--ink-soft);
+}
+
+.list-info strong {
+    text-align: right;
+}
+
+.quick-action {
+    margin-top: 16px;
+    display: grid;
+    gap: 8px;
+}
+
+.step-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+}
+
+.step-list li {
+    margin-bottom: 8px;
+}
+
+.empty-state {
+    padding: 26px 10px;
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+.empty-state p {
+    margin: 0;
+}
+
+/*=============================================================
+   MODAL
+=============================================================*/
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, .55);
+    z-index: 60;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-footer {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    background: #fafafa;
+}
+
+/*=============================================================
+   LOGIN
+=============================================================*/
+
+.login-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #7c2d12 100%);
+    padding: 20px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    padding: 28px;
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-brand .brand-mark {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+    border-radius: 14px;
+}
+
+.login-brand h1 {
+    margin: 10px 0 2px;
+    font-size: 24px;
+    color: var(--primary-dark);
+}
+
+.login-brand p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.login-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.login-foot p {
+    margin: 0;
+}
+
+/*=============================================================
+   POS / KASIR - LAYOUT STATIS PAS LAYAR LAPTOP (100VH NO SCROLL)
+=============================================================*/
+
+body.page-pos,
+body:has(#formTransaksi) {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden !important;
+}
+
+body.page-pos .app-wrapper,
+body:has(#formTransaksi) .app-wrapper {
+    height: 100vh;
+    max-height: 100vh;
+    min-height: 0;
+    overflow: hidden !important;
+}
+
+body.page-pos .sidebar,
+body:has(#formTransaksi) .sidebar {
+    height: 100vh;
+    max-height: 100vh;
+    flex-shrink: 0;
+}
+
+body.page-pos .main-area,
+body:has(#formTransaksi) .main-area {
+    height: 100vh;
+    max-height: 100vh;
+    min-height: 0;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+}
+
+body.page-pos .topbar,
+body:has(#formTransaksi) .topbar {
+    padding: 4px 18px;
+    flex-shrink: 0;
+    min-height: 44px;
+    height: 44px;
+}
+
+body.page-pos .topbar-title h1,
+body:has(#formTransaksi) .topbar-title h1 {
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+body.page-pos .topbar-title small,
+body:has(#formTransaksi) .topbar-title small {
+    font-size: 11px;
+}
+
+body.page-pos .content,
+body:has(#formTransaksi) .content {
+    flex: 1;
+    min-height: 0;
+    height: calc(100vh - 44px);
+    max-height: calc(100vh - 44px);
+    overflow: hidden !important;
+    padding: 8px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Sembunyikan footer di kasir agar layout 100% pas layar laptop */
+body.page-pos .footer,
+body:has(#formTransaksi) .footer {
+    display: none !important;
+}
+
+/* Form transaksi mengisi tinggi penuh layar */
+#formTransaksi {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+}
+
+/* Layout 3 Grid Kasir - Selalu 3 Grid Sejajar Berdampingan di Desktop & Laptop */
+.pos-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.95fr) minmax(295px, 1.05fr);
+    grid-template-areas: "catalog cart payment";
+    gap: 12px;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+    align-items: stretch;
+}
+
+.pos-catalog {
+    grid-area: catalog;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.pos-cart {
+    grid-area: cart;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.pos-payment {
+    grid-area: payment;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* =============================================================
+   POS MOBILE MULTI-STEP NAVIGATION (Desktop hidden)
+   ============================================================= */
+.pos-mobile-stepper,
+.pos-mobile-floating-bar,
+.pos-mobile-nav-buttons,
+.pos-mobile-payment-back {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    body.page-pos,
+    body:has(#formTransaksi),
+    body.page-pos .app-wrapper,
+    body:has(#formTransaksi) .app-wrapper,
+    body.page-pos .main-area,
+    body:has(#formTransaksi) .main-area {
+        height: auto;
+        max-height: none;
+        overflow: auto;
+    }
+    #formTransaksi {
+        height: auto;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 72px; /* Ruang untuk floating bar jika ada */
+    }
+    .pos-layout {
+        display: block !important;
+        grid-template-columns: none !important;
+        grid-template-areas: none !important;
+        height: auto;
+        overflow: visible;
+    }
+
+    /* Step Indicator Bar */
+    .pos-mobile-stepper {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 8px 10px;
+        margin-bottom: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+    .mobile-step-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 6px;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+    }
+    .mobile-step-btn .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        color: #475569;
+        font-size: 0.75rem;
+        font-weight: 700;
+        transition: all 0.2s;
+    }
+    .mobile-step-btn .step-txt {
+        white-space: nowrap;
+    }
+    .mobile-step-btn.active {
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-weight: 700;
+    }
+    .mobile-step-btn.active .step-num {
+        background: #2563eb;
+        color: #ffffff;
+    }
+    .mobile-step-btn.completed {
+        color: #10b981;
+    }
+    .mobile-step-btn.completed .step-num {
+        background: #10b981;
+        color: #ffffff;
+    }
+    .mobile-step-btn .step-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 10px;
+        background: #ef4444;
+        color: #ffffff;
+        font-size: 0.7rem;
+        font-weight: 700;
+        margin-left: 2px;
+    }
+    .mobile-step-btn .step-badge.hidden {
+        display: none !important;
+    }
+    .mobile-step-divider {
+        width: 14px;
+        height: 2px;
+        background: #cbd5e1;
+        margin: 0 2px;
+        flex-shrink: 0;
+    }
+
+    /* Switching Halaman Multi-Step Mobile */
+    .pos-layout.mobile-step-1 .pos-catalog {
+        display: block !important;
+    }
+    .pos-layout.mobile-step-1 .pos-cart,
+    .pos-layout.mobile-step-1 .pos-payment {
+        display: none !important;
+    }
+
+    .pos-layout.mobile-step-2 .pos-cart {
+        display: block !important;
+    }
+    .pos-layout.mobile-step-2 .pos-catalog,
+    .pos-layout.mobile-step-2 .pos-payment {
+        display: none !important;
+    }
+
+    .pos-layout.mobile-step-3 .pos-payment {
+        display: block !important;
+    }
+    .pos-layout.mobile-step-3 .pos-catalog,
+    .pos-layout.mobile-step-3 .pos-cart {
+        display: none !important;
+    }
+
+    /* Panel Card di Mobile */
+    .pos-catalog, .pos-cart, .pos-payment {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+    }
+    .pos-catalog .card, .pos-cart .card, .pos-payment .card {
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+        border-radius: 12px;
+    }
+    .catalog-body, .catalog-scroll, .cart-body {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* Floating Action Bar di Step 1 */
+    .pos-mobile-floating-bar {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 12px 18px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        gap: 12px;
+    }
+    .pos-mobile-floating-bar.hidden {
+        display: none !important;
+    }
+    .mobile-floating-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+        color: #1e293b;
+    }
+    .mobile-floating-count {
+        color: #64748b;
+        font-size: 0.88rem;
+    }
+    .mobile-floating-dot {
+        color: #94a3b8;
+    }
+    .mobile-floating-total {
+        color: #0f172a;
+        font-weight: 700;
+        font-size: 1.05rem;
+    }
+    .mobile-floating-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Tombol Navigasi Step 2 (Keranjang) */
+    .pos-mobile-nav-buttons {
+        display: flex !important;
+        gap: 10px;
+        padding: 14px;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        border-radius: 0 0 12px 12px;
+    }
+    .pos-mobile-nav-buttons .btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px 14px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    /* Tombol Kembali di Step 3 (Pembayaran) */
+    .pos-mobile-payment-back {
+        display: block !important;
+        margin-bottom: 12px;
+    }
+    .pos-mobile-payment-back .btn {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border-radius: 8px;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+    }
+}
+
+/* Panel 1: Katalog - Card statis, yang discroll hanya area daftar menu */
+.pos-catalog .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.pos-catalog .card-header {
+    flex-shrink: 0;
+    padding: 9px 14px;
+}
+
+.catalog-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+}
+
+.catalog-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px 14px;
+}
+
+/* Panel 2: Keranjang - Card statis, jika barang banyak yang discroll HANYA cart-list */
+.pos-cart .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.pos-cart .cart-header {
+    flex-shrink: 0;
+    padding: 9px 14px;
+}
+
+.pos-cart .cart-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 6px 12px;
+}
+
+.pos-cart .cart-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+}
+
+.cart-summary {
+    flex-shrink: 0;
+    padding: 8px 14px 9px;
+    border-top: 1px solid var(--line);
+    background: #fafafa;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    font-size: 13px;
+}
+
+.summary-subtotal {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding-top: 4px;
+    margin-top: 3px;
+    border-top: 1px dashed var(--line);
+}
+
+/* Panel 3: Pembayaran - Compact, pas layar laptop & scroll internal jika dibutuhkan */
+.pos-payment .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.pos-payment .card-header {
+    flex-shrink: 0;
+    padding: 9px 14px;
+}
+
+.payment-card-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 9px 14px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Ringkasan Total Item & Subtotal di Kolom Pembayaran */
+.payment-order-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.payment-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+}
+
+.payment-summary-label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.payment-summary-val {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.payment-summary-val.text-primary {
+    color: #ea580c;
+    font-size: 13.5px;
+}
+
+.payment-total-banner {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border: 1.5px solid #fed7aa;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 2px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(249, 115, 22, 0.08);
+    flex-shrink: 0;
+}
+
+.payment-total-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #9a3412;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1px;
+}
+
+.payment-total-value {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    color: #ea580c;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.payment-card-body .form-group {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.payment-card-body .form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0;
+}
+
+.payment-card-body .form-control {
+    padding: 4px 8px;
+    font-size: 12.5px;
+    height: 30px;
+}
+
+.payment-card-body .radio-card span {
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+.payment-card-body .kembalian-box {
+    margin-top: 3px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+}
+
+.payment-card-body .kembalian-box strong {
+    font-size: 12.5px;
+}
+
+.payment-card-body .quick-cash {
+    margin-top: 3px;
+    gap: 4px;
+}
+
+.payment-card-body .quick-cash button {
+    padding: 2px 7px;
+    font-size: 11px;
+}
+
+/* Custom Scrollbar Internal untuk Panel Kasir */
+.pos-cart .cart-list::-webkit-scrollbar,
+.catalog-scroll::-webkit-scrollbar,
+.payment-card-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.pos-cart .cart-list::-webkit-scrollbar-track,
+.catalog-scroll::-webkit-scrollbar-track,
+.payment-card-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.pos-cart .cart-list::-webkit-scrollbar-thumb,
+.catalog-scroll::-webkit-scrollbar-thumb,
+.payment-card-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.pos-cart .cart-list::-webkit-scrollbar-thumb:hover,
+.catalog-scroll::-webkit-scrollbar-thumb:hover,
+.payment-card-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/*=============================================================
+   KATEGORI PERSEGI (SQUARE CATEGORY BUTTONS)
+=============================================================*/
+
+.category-strip-wrapper {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    background: #fafbfc;
+    flex-shrink: 0;
+}
+
+.category-grid {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 6px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.category-grid::-webkit-scrollbar {
+    height: 4px;
+}
+
+.category-grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.category-grid::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+}
+
+.category-btn {
+    flex: 0 0 74px;
+    width: 74px;
+    height: 74px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 4px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    text-align: center;
+    transition: all .15s ease;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.category-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1.5px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.category-btn:active {
+    transform: translateY(0);
+}
+
+.category-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.3);
+}
+
+.category-btn .category-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: inherit;
+}
+
+.category-btn .category-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+}
+
+.category-btn .category-name {
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    color: inherit;
+}
+
+/*=============================================================
+   KATALOG PRODUK PERSEGI (SQUARE PRODUCT CARDS 1:1)
+=============================================================*/
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.product-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 10px 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.product-card:active {
+    transform: translateY(0);
+}
+
+/* ---- Produk stok habis: abu-abu, tidak bisa diklik ---- */
+.product-card.out-of-stock {
+    opacity: 1;                        /* override ke 1 agar grayscale lebih terlihat */
+    filter: grayscale(100%) brightness(0.88);
+    cursor: not-allowed;
+    background: #f0f0f0;
+    border-color: #d1d5db;
+    pointer-events: none;              /* blokir semua event mouse/touch di level CSS */
+}
+
+.product-card.out-of-stock:hover,
+.product-card.out-of-stock:focus,
+.product-card.out-of-stock:active {
+    transform: none;
+    border-color: #d1d5db;
+    box-shadow: none;
+    outline: none;
+}
+
+/* Teks nama & harga di kartu habis → warna abu */
+.product-card.out-of-stock .product-name,
+.product-card.out-of-stock .product-price,
+.product-card.out-of-stock .product-meta {
+    color: #9ca3af;
+}
+
+.stock-badge-out {
+    display: none;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #6b7280;               /* abu-abu gelap, serasi dengan grayscale card */
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    line-height: 1.1;
+}
+
+.product-card.out-of-stock .stock-badge-out {
+    display: block;
+}
+
+.product-img-wrap {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card img,
+.product-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--primary-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary-dark);
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    min-height: 0;
+}
+
+.product-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink);
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    margin-bottom: 2px;
+    max-height: 28px;
+}
+
+.product-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.product-meta {
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+
+@media (max-width: 900px) {
+    .pos-cart .card,
+    .pos-payment .card {
+        height: auto;
+        min-height: auto;
+    }
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.cart-item-name {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.cart-item-meta {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+}
+
+.cart-item-side {
+    text-align: right;
+}
+
+.cart-item-total {
+    font-weight: 700;
+    font-size: 13.5px;
+}
+
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.qty-control button:not(.cart-item-remove) {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .12s ease;
+}
+
+.qty-control button:not(.cart-item-remove):hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.qty-control span {
+    min-width: 26px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.qty-control .qty-input {
+    width: 44px;
+    height: 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    border: 1px solid var(--line, #cbd5e1);
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 0 3px;
+    box-sizing: border-box;
+    font-family: inherit;
+    -moz-appearance: textfield;
+}
+
+.qty-control .qty-input::-webkit-outer-spin-button,
+.qty-control .qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.qty-control .qty-input:focus {
+    border-color: var(--primary, #0284c7);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+    background: #f0f9ff;
+}
+
+.qty-control .cart-item-remove {
+    width: auto;
+    min-width: fit-content;
+    height: 24px;
+    padding: 2px 10px;
+    margin-left: 6px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fff5f5;
+    color: var(--danger);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1;
+    transition: all .15s ease;
+}
+
+.qty-control .cart-item-remove:hover {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: #b91c1c;
+}
+
+.cart-summary {
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    background: #fafafa;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-size: 13.5px;
+}
+
+.summary-total {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px dashed var(--line);
+}
+
+.cart-payment {
+    padding: 14px 16px 16px;
+    border-top: 1px solid var(--line);
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.radio-card input {
+    display: none;
+}
+
+.radio-card span {
+    display: block;
+    padding: 9px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.radio-card input:checked + span {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+}
+
+.kembalian-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding: 9px 11px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.kembalian-box strong {
+    color: var(--success);
+    font-size: 15px;
+}
+
+.quick-cash {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.quick-cash button {
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.quick-cash button:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+/*=============================================================
+   QRIS & CHANNEL
+=============================================================*/
+
+.qris-image {
+    max-width: 240px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px;
+    background: #fff;
+}
+
+.qris-placeholder {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 12px;
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.total-tagihan {
+    margin-top: 16px;
+    padding: 14px;
+    background: var(--primary-soft);
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.total-tagihan small {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.total-tagihan strong {
+    display: block;
+    font-size: 26px;
+    color: var(--primary-dark);
+}
+
+.channel-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    height: 100%;
+}
+
+@media (max-width: 640px) {
+    .channel-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+.channel {
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.channel-label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--ink-soft);
+}
+
+.channel strong {
+    display: block;
+    font-size: 22px;
+    margin: 4px 0 2px;
+}
+
+.channel small {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.channel-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 11.5px;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.channel-tunai {
+    border-left: 4px solid var(--success);
+    background: #f0fdf4;
+}
+
+.channel-qris {
+    border-left: 4px solid var(--info);
+    background: #eff6ff;
+}
+
+/*=============================================================
+   CHART (BATANG SEDERHANA, TANPA LIBRARY)
+=============================================================*/
+
+.chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 190px;
+    padding: 10px 4px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.chart-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+.chart-bar {
+    width: 100%;
+    max-width: 46px;
+    background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 6px 6px 0 0;
+    min-height: 3px;
+    position: relative;
+}
+
+.chart-bar span {
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.chart-label {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+}
+
+/*=============================================================
+   RESPONSIF SIDEBAR
+=============================================================*/
+
+@media (max-width: 900px) {
+    .sidebar {
+        position: fixed;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .btn-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/*=============================================================
+   DROPDOWN / POPOVER VARIASI PRODUK KASIR
+=============================================================*/
+
+.stock-badge-variasi {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    line-height: 1.1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+}
+
+.cart-item-variasi {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin: 2px 0;
+    border: 1px solid #bae6fd;
+}
+
+.dropdown-variasi-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(2px);
+    z-index: 9998;
+    animation: fadeInVariasi .15s ease-out;
+}
+
+@keyframes fadeInVariasi {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dropdown-variasi-popover {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: 90%;
+    max-width: 360px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    z-index: 9999;
+    overflow: hidden;
+    animation: popoverScaleIn .2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popoverScaleIn {
+    from {
+        transform: translate(-50%, -50%) scale(0.92);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.dropdown-variasi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.dropdown-variasi-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dropdown-variasi-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.dropdown-variasi-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0284c7;
+}
+
+.dropdown-variasi-close {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 3px 8px;
+    border-radius: 6px;
+    transition: all .15s ease;
+}
+
+.dropdown-variasi-close:hover {
+    color: #ef4444;
+    background: #fee2e2;
+}
+
+.dropdown-variasi-body {
+    padding: 16px 18px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.variasi-instruction {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.dropdown-variasi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dropdown-variasi-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 11px 14px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all .15s ease;
+    text-align: left;
+}
+
+.dropdown-variasi-btn:hover {
+    border-color: #0284c7;
+    background: #f0f9ff;
+    color: #0284c7;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.12);
+}
+
+.dropdown-variasi-btn .variasi-arrow {
+    font-size: 15px;
+    color: #94a3b8;
+    transition: transform .15s;
+}
+
+.dropdown-variasi-btn:hover .variasi-arrow {
+    color: #0284c7;
+    transform: translateX(3px);
+}
+
+/*=============================================================
+   TOMBOL AKSI TABEL (UBAH & HAPUS)
+=============================================================*/
+
+.table-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    vertical-align: middle;
+}
+
+.table-actions .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 62px;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition: all .15s ease;
+}
+
+.table-actions .btn-action-edit {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.table-actions .btn-action-edit:hover {
+    border-color: var(--primary, #0284c7);
+    color: var(--primary, #0284c7);
+    background: #f0f9ff;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);
+}
+
+.table-actions .btn-action-delete {
+    background: #fff5f5;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+}
+
+.table-actions .btn-action-delete:hover {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #b91c1c;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.15);
+}/* appended responsive */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 900px) {
+    .app-wrapper { flex-direction: column; }
+    .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; transform: translateX(-100%); transition: transform .25s ease; z-index: 1000; height: 100vh; }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 999; }
+    .sidebar-backdrop.show { display: block; }
+    .main-area { width: 100%; }
+    .topbar { padding: 10px 12px; }
+    .content { padding: 12px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr !important; }
+    .form-grid { grid-template-columns: 1fr !important; }
+    .kasir-layout { grid-template-columns: 1fr !important; }
+    table { font-size: 12px; }
+    .btn { padding: 8px 12px; font-size: 13px; }
+}
+@media (max-width: 640px) {
+    .topbar-title h1 { font-size: 16px; }
+    .chart { overflow-x: auto; }
+    .product-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .cart-item { flex-direction: column; }
+    .quick-cash button { font-size: 12px; padding: 6px; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (min-width: 1025px) {
+    .sidebar { transform: none !important; }
+}
+
+
+/*=============================================================
+   KERANJANG HEADER & HOLD BADGE
+=============================================================*/
+
+.cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+}
+
+.cart-header h3 {
+    margin: 0;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.cart-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.cart-hold-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    background: #fff7ed;
+    border: 1px solid #fb923c;
+    border-radius: 6px;
+    color: #c2410c !important;
+    text-decoration: none !important;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: all .15s ease;
+    box-shadow: 0 1px 2px rgba(249, 115, 22, 0.1);
+    white-space: nowrap;
+}
+
+.cart-hold-badge:hover {
+    background: #ffedd5;
+    border-color: #ea580c;
+    color: #9a3412 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.2);
+}
+
+.hold-dot-pulse {
+    position: relative;
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background-color: #ea580c;
+    flex-shrink: 0;
+}
+
+.hold-dot-pulse::after {
+    content: '';
+    position: absolute;
+    top: -2.5px;
+    left: -2.5px;
+    right: -2.5px;
+    bottom: -2.5px;
+    border-radius: 50%;
+    border: 1.5px solid #ea580c;
+    animation: pulseDot 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes pulseDot {
+    0% {
+        transform: scale(0.6);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+.cart-hold-text strong {
+    font-weight: 700;
+}
+
+.cart-hold-arrow {
+    font-size: 11px;
+    transition: transform .15s ease;
+    display: inline-block;
+}
+
+.cart-hold-badge:hover .cart-hold-arrow {
+    transform: translateX(2px);
+}
+
+/*=============================================================
+   TOMBOL AKSI KASIR (SIMPAN TRANSAKSI & PROSES PEMBAYARAN)
+=============================================================*/
+
+.cart-action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+    flex-shrink: 0;
+}
+
+.btn-hold-order,
+.btn-pay-order {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 8px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    text-align: center;
+}
+
+/* Tombol Simpan Transaksi (Hold) */
+.btn-hold-order {
+    background: #fff7ed;
+    border: 1.5px solid #fb923c;
+    color: #c2410c;
+    box-shadow: 0 1px 3px rgba(249, 115, 22, 0.12);
+}
+
+.btn-hold-order:hover:not(:disabled) {
+    background: #ffedd5;
+    border-color: #ea580c;
+    color: #9a3412;
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.22);
+}
+
+.btn-hold-order:active:not(:disabled),
+.btn-hold-order.btn-clicked {
+    transform: scale(0.95) translateY(1.5px);
+    background: #fed7aa !important;
+    border-color: #ea580c !important;
+    color: #7c2d12 !important;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.4), 0 2px 6px rgba(234, 88, 12, 0.35) !important;
+}
+
+/* Tombol Proses Pembayaran */
+.btn-pay-order {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    border: 1.5px solid #ea580c;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28);
+}
+
+.btn-pay-order:hover:not(:disabled) {
+    background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 14px rgba(234, 88, 12, 0.4);
+}
+
+.btn-pay-order:active:not(:disabled),
+.btn-pay-order.btn-clicked {
+    transform: scale(0.95) translateY(1.5px);
+    background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%) !important;
+    box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.45), 0 4px 14px rgba(194, 65, 12, 0.5) !important;
+}
+
+.btn-action-icon {
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.btn-action-text {
+    white-space: nowrap;
+}
+
+/* State Disabled */
+.btn-hold-order:disabled,
+.btn-pay-order:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 360px) {
+    .cart-action-buttons {
+        grid-template-columns: 1fr;
+    }
+}

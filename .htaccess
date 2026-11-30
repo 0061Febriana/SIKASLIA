@@ -1,0 +1,31 @@
+#---------------------------------------------------------------
+# SISTEM SIKASLIA - REWRITE CONFIGURATION
+#---------------------------------------------------------------
+# File ini membuat seluruh request diteruskan ke index.php
+# agar framework CodeIgniter 4 dapat bekerja pada XAMPP.
+#---------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    Options +FollowSymLinks
+
+    RewriteEngine On
+
+    # Teruskan request ke index.php, kecuali file/folder benar-benar ada
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 /SISTEM_SIKAS-LIA/index.php
+</IfModule>
+
+#---------------------------------------------------------------
+# PROTEKSI FOLDER FRAMEWORK
+#---------------------------------------------------------------
+# Isi app/, system/, writable/ sudah dilindungi oleh .htaccess
+# masing-masing. Aturan ini sebagai pengaman tambahan.
+#---------------------------------------------------------------
+
+RedirectMatch 403 ^/(app|system|writable|vendor)/.*

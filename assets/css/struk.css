@@ -1,0 +1,173 @@
+/*=============================================================
+   SIKASLIA - STYLESHEET CETAK STRUK
+   Ukuran kertas kasir standar 58 mm (printer thermal)
+=============================================================*/
+
+@page {
+    size: 58mm auto;
+    margin: 2mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.struk {
+    width: 54mm;
+    margin: 0 auto;
+    padding: 2mm;
+}
+
+.struk-head {
+    text-align: center;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 4px;
+}
+
+.struk-head h1 {
+    margin: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.struk-head p {
+    margin: 0;
+    font-size: 8.5px;
+    line-height: 1.35;
+    letter-spacing: -0.2px;
+}
+
+.struk-info {
+    padding: 4px 0;
+    border-bottom: 1px dashed #000;
+    font-size: 10px;
+}
+
+.struk-info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.struk-info-table td {
+    padding: 1px 0;
+    vertical-align: top;
+}
+
+.struk-info-table .info-label {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.struk-info-table .info-colon {
+    width: 12px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.struk-info-table .info-value {
+    word-break: break-word;
+    padding-left: 2px;
+}
+
+.struk-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0;
+    font-size: 10px;
+    table-layout: fixed;
+}
+
+.struk-table col.col-calc {
+    width: 65%;
+}
+
+.struk-table col.col-colon {
+    width: 7%;
+}
+
+.struk-table col.col-subtotal {
+    width: 28%;
+}
+
+.struk-table td {
+    padding: 1px 0;
+    vertical-align: top;
+}
+
+.struk-table .item-name-row td {
+    text-transform: uppercase;
+    word-break: break-word;
+    padding-top: 3px;
+    padding-bottom: 1px;
+    letter-spacing: -0.2px;
+}
+
+.struk-table .item-detail-row td {
+    padding-bottom: 3px;
+}
+
+.struk-table .item-calc {
+    padding-left: 3.5ch;
+    white-space: nowrap;
+}
+
+.struk-table .item-colon {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.struk-table .item-subtotal {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.struk-table .right {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.struk-total {
+    border-top: 1px dashed #000;
+    padding-top: 4px;
+    font-size: 11px;
+}
+
+.struk-total > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 0;
+}
+
+.struk-total .grand {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 0;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    margin: 3px 0;
+}
+
+.struk-foot {
+    text-align: center;
+    padding-top: 6px;
+    font-size: 10px;
+}
+
+.struk-foot p {
+    margin: 1px 0;
+}
+
+.struk-foot .code {
+    margin-top: 6px;
+    font-size: 9px;
+}

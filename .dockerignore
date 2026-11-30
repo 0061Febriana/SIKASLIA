@@ -1,0 +1,22 @@
+# .dockerignore - file yang TIDAK diikutkan saat build Docker
+.env
+.git
+.gitignore
+.vscode/
+hasil_pengujian/
+mockup-figma/
+diagrams/
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/debugbar/*
+*.docx
+*.pdf
+*.bat
+*.log
+apply_skripsi_updates.py
+generate_all_diagrams.py
+generate_proposal.py
+NOTE.docx
+Dockerfile
+.dockerignore
