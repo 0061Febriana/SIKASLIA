@@ -3,7 +3,7 @@
 **Sistem Kasir Berbasis Web untuk UMKM Makanan Ringan**
 Metode Pembuatan *Rapid Application Development (RAD)* — Framework **CodeIgniter 4**
 
-SikasLia adalah aplikasi kasir (point of sale) untuk UMKM makanan ringan. Aplikasi
+SIKASLIA adalah aplikasi kasir (point of sale) untuk UMKM makanan ringan. Aplikasi
 mencatat penjualan, memotong stok secara otomatis, menghitung laba kotor dari
 selisih harga jual dan harga pokok penjualan (HPP), serta menyusun laporan keuangan
 harian, mingguan, dan bulanan.
@@ -14,13 +14,13 @@ harian, mingguan, dan bulanan.
 
 | Komponen | Kebutuhan |
 |---|---|
-| Web Server | Apache (XAMPP) dengan `mod_rewrite` aktif |
+| Web Server | Apache (XAMPP / Docker) dengan `mod_rewrite` aktif |
 | PHP | 8.2 atau lebih tinggi |
-| Ekstensi PHP | `intl`, `mbstring`, `json`, `mysqlnd`, `mysqli` |
-| Database | MySQL / MariaDB 10.4+ |
+| Ekstensi PHP | `intl`, `mbstring`, `json`, `pgsql`, `pdo_pgsql` |
+| Database | PostgreSQL (Supabase Cloud) |
 | Browser | Chrome, Edge, atau Firefox versi terbaru |
 
-> **Penting:** ekstensi `intl` **wajib** aktif. Tanpa `intl`, CodeIgniter 4 berhenti
+> **Penting:** ekstensi `intl` dan `pgsql` / `pdo_pgsql` **wajib** aktif. Tanpa `intl`, CodeIgniter 4 berhenti
 > berjalan dan menampilkan pesan *"The framework needs the following extension(s)
 > installed and loaded: intl"* dengan status 503. Setelah mengubah `php.ini`,
 > **restart Apache** karena `php.ini` hanya dibaca sekali saat Apache mulai.
@@ -28,7 +28,7 @@ harian, mingguan, dan bulanan.
 Pemeriksaan cepat lewat Command Prompt:
 
 ```bat
-php -m | findstr /I "intl mbstring mysqli"
+php -m | findstr /I "intl mbstring pgsql"
 ```
 
 ---
@@ -37,30 +37,31 @@ php -m | findstr /I "intl mbstring mysqli"
 
 ### Langkah 1 — Salin Proyek ke Folder `htdocs`
 
-Letak proyek pada mesin ini adalah `C:\xampp\htdocs\SISTEM_SIKAS-LIA`. Bila
-DocumentRoot Apache menunjuk ke folder lain, buat *junction* supaya hanya satu
-salinan proyek yang dipakai:
+Letak proyek pada mesin lokal adalah `C:\xampp\htdocs\SISTEM_SIKAS-LIA`.
 
-```bat
-mklink /J "C:\Users\User\xampp\htdocs\SISTEM_SIKAS-LIA" "C:\xampp\htdocs\SISTEM_SIKAS-LIA"
-```
+### Langkah 2 — Siapkan Basis Data Supabase (PostgreSQL)
 
-### Langkah 2 — Impor Basis Data
-
-Buka `http://localhost/phpmyadmin`, pilih tab **Import**, lalu pilih berkas
-`database.sql` yang berada di akar proyek. Basis data `sikaslia` beserta data awal
-(4 kategori, 19 produk, konfigurasi usaha) akan dibuat otomatis.
+Jalankan skrip `supabase_schema.sql` melalui **SQL Editor** di dashboard Supabase
+untuk membuat seluruh tabel, relasi, dan data awal.
 
 ### Langkah 3 — Sesuaikan `.env`
 
-Berkas `.env` pada akar proyek sudah disesuaikan untuk XAMPP. Pastikan nilai
-`app.baseURL` sama dengan alamat akses aplikasi:
+Sesuaikan berkas `.env` pada akar proyek dengan kredensial Supabase dan alamat akses aplikasi:
 
 ```ini
 app.baseURL = 'http://localhost/SISTEM_SIKAS-LIA/'
+
+database.default.hostname = aws-0-ap-southeast-1.pooler.supabase.com
+database.default.database = postgres
+database.default.username = <username_supabase>
+database.default.password = <password_supabase>
+database.default.DBDriver = Postgre
+database.default.port = 5432
+database.default.sslmode = require
 ```
 
-Bagian database memakai user `root` tanpa kata sandi (standar XAMPP).
+Untuk deployment ke **Render.com**, gunakan `Dockerfile` dan isi Environment Variables
+sesuai contoh pada `env.render`.
 
 ### Langkah 4 — Restart Apache, lalu Buka Aplikasi
 
@@ -109,7 +110,7 @@ Pendukung: `/pengaturan` untuk identitas usaha dan konfigurasi QRIS.
 
 - Omset = jumlah seluruh subtotal penjualan.
 - HPP = jumlah `harga_modal × jumlah` saat transaksi dicatat.
-- Laba bersih = omset − HPP.
+- Laba kotor = omset − HPP.
 - Laporan menampilkan rincian terpisah antara **uang diterima tunai** (cocok
   dengan uang fisik di laci) dan **saldo QRIS** (cocok dengan mutasi bank/e-wallet).
 
@@ -136,9 +137,11 @@ SISTEM_SIKAS-LIA/
 │   └── uploads/qris/    gambar QRIS (eksekusi skrip dimatikan)
 ├── system/              CodeIgniter 4
 ├── writable/            cache, logs, session
-├── .env                 konfigurasi aplikasi
+├── .env                 konfigurasi aplikasi lokal
 ├── .htaccess            aturan rewrite dan pengaman folder
-├── database.sql         struktur basis data + data awal
+├── Dockerfile           konfigurasi container untuk hosting (Render)
+├── env.render           contoh environment variables untuk Render
+├── supabase_schema.sql  struktur basis data PostgreSQL + data awal
 └── index.php            front controller
 ```
 
