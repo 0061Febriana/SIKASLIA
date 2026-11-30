@@ -17,7 +17,7 @@ echo view('partials/header', ['title' => $title, 'menuAktif' => 'kasir', 'pengat
 
         <div class="card-body text-center">
             <?php if (! empty($pengaturan['qris_gambar'])) : ?>
-                <img src="<?= base_url('assets/uploads/qris/' . $pengaturan['qris_gambar']) ?>"
+                <img src="<?= esc(url_gambar_qris($pengaturan['qris_gambar'])) ?>"
                      alt="QR Code QRIS <?= esc($pengaturan['nama_usaha']) ?>" class="qris-image">
                 <p class="muted">NMID: <?= esc($pengaturan['qris_nmid']) ?></p>
             <?php else : ?>

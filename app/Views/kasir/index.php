@@ -98,7 +98,7 @@ echo view('partials/header', ['title' => $title, 'menuAktif' => 'kasir', 'pengat
                                 <?php endif; ?>
                                 <div class="product-img-wrap">
                                     <?php if (! empty($item['foto'])) : ?>
-                                        <img src="<?= base_url('assets/img/produk/' . $item['foto']) ?>" alt="<?= esc($item['nama_produk']) ?>">
+                                        <img src="<?= esc(url_foto_produk($item['foto'])) ?>" alt="<?= esc($item['nama_produk']) ?>">
                                     <?php else : ?>
                                         <span class="product-thumb"><?= esc(mb_strtoupper(mb_substr($item['nama_produk'], 0, 2))) ?></span>
                                     <?php endif; ?>

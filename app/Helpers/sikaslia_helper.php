@@ -222,3 +222,41 @@ if (! function_exists('renderKategoriIcon')) {
              . '</svg>';
     }
 }
+
+if (! function_exists('url_foto_produk')) {
+    /**
+     * Mengembalikan URL foto produk baik yang tersimpan di Supabase Storage (URL penuh)
+     * maupun yang masih berada di folder lokal assets/img/produk/.
+     */
+    function url_foto_produk(?string $foto): string
+    {
+        if ($foto === null || $foto === '') {
+            return '';
+        }
+
+        if (str_starts_with($foto, 'http://') || str_starts_with($foto, 'https://')) {
+            return $foto;
+        }
+
+        return base_url('assets/img/produk/' . $foto);
+    }
+}
+
+if (! function_exists('url_gambar_qris')) {
+    /**
+     * Mengembalikan URL gambar QRIS baik yang tersimpan di Supabase Storage (URL penuh)
+     * maupun yang masih berada di folder lokal assets/uploads/qris/.
+     */
+    function url_gambar_qris(?string $gambar): string
+    {
+        if ($gambar === null || $gambar === '') {
+            return '';
+        }
+
+        if (str_starts_with($gambar, 'http://') || str_starts_with($gambar, 'https://')) {
+            return $gambar;
+        }
+
+        return base_url('assets/uploads/qris/' . $gambar);
+    }
+}

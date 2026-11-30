@@ -57,7 +57,7 @@ echo view('partials/header', ['title' => $title, 'menuAktif' => 'pengaturan', 'p
 
             <?php if (! empty($pengaturan['qris_gambar'])) : ?>
                 <div class="text-center mb">
-                    <img src="<?= base_url('assets/uploads/qris/' . $pengaturan['qris_gambar']) ?>"
+                    <img src="<?= esc(url_gambar_qris($pengaturan['qris_gambar'])) ?>"
                          alt="QR Code QRIS" class="qris-image">
                 </div>
             <?php endif; ?>

@@ -93,7 +93,7 @@ $aksi = $edit ? base_url('produk/update/' . $produk['id']) : base_url('produk/si
                 <label for="foto">Foto Produk</label>
                 <input type="file" id="foto" name="foto" class="form-control" accept="image/*">
                 <?php if ($edit && ! empty($produk['foto'])) : ?>
-                    <img src="<?= base_url('assets/img/produk/' . $produk['foto']) ?>"
+                    <img src="<?= esc(url_foto_produk($produk['foto'])) ?>"
                          alt="<?= esc($produk['nama_produk']) ?>" class="foto-review">
                 <?php endif; ?>
             </div>

@@ -55,6 +55,22 @@ class Pengaturan extends BaseController
                 );
             }
 
+            $lama    = $model->semuaPengaturan()['qris_gambar'] ?? '';
+            $nama    = 'qris-' . time() . '.' . $file->getExtension();
+            $storage = new \App\Libraries\SupabaseStorage();
+
+            if ($storage->isConfigured()) {
+                if ($lama !== '' && (str_starts_with($lama, 'http://') || str_starts_with($lama, 'https://'))) {
+                    $storage->delete($lama);
+                }
+
+                $url = $storage->upload($file->getTempName(), 'qris/' . $nama, $file->getMimeType());
+                if ($url !== null) {
+                    $model->simpan('qris_gambar', $url);
+                    return redirect()->to('/pengaturan')->with('success', 'Konfigurasi QRIS berhasil disimpan.');
+                }
+            }
+
             $folder = FCPATH . 'assets/uploads/qris';
 
             if (! is_dir($folder)) {
@@ -62,13 +78,10 @@ class Pengaturan extends BaseController
             }
 
             // Hapus gambar lama agar folder tidak menumpuk
-            $lama = $model->semuaPengaturan()['qris_gambar'] ?? '';
-
-            if ($lama !== '' && is_file($folder . '/' . basename($lama))) {
+            if ($lama !== '' && ! str_starts_with($lama, 'http') && is_file($folder . '/' . basename($lama))) {
                 unlink($folder . '/' . basename($lama));
             }
 
-            $nama = 'qris-' . time() . '.' . $file->getExtension();
             $file->move($folder, $nama);
 
             $model->simpan('qris_gambar', $nama);

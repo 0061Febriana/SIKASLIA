@@ -260,13 +260,22 @@ class Produk extends BaseController
             return '';
         }
 
+        $nama    = 'produk-' . time() . '-' . random_int(1000, 9999) . '.' . $file->getExtension();
+        $storage = new \App\Libraries\SupabaseStorage();
+
+        if ($storage->isConfigured()) {
+            $url = $storage->upload($file->getTempName(), 'produk/' . $nama, $file->getMimeType());
+            if ($url !== null) {
+                return $url;
+            }
+        }
+
         $folder = FCPATH . 'assets/img/produk';
 
         if (! is_dir($folder)) {
             mkdir($folder, 0777, true);
         }
 
-        $nama = 'produk-' . time() . '-' . random_int(1000, 9999) . '.' . $file->getExtension();
         $file->move($folder, $nama);
 
         return $nama;
@@ -307,6 +316,11 @@ class Produk extends BaseController
     private function hapusFotoLama(?string $foto): void
     {
         if ($foto === null || $foto === '') {
+            return;
+        }
+
+        if (str_starts_with($foto, 'http://') || str_starts_with($foto, 'https://')) {
+            (new \App\Libraries\SupabaseStorage())->delete($foto);
             return;
         }
 
